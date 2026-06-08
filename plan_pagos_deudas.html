@@ -1,0 +1,245 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+h2{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:1rem}
+h3{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:.75rem}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:1.5rem}
+.metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.85rem 1rem}
+.metric .label{font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.metric .val{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.metric .val.danger{color:var(--color-text-danger)}
+.metric .val.warn{color:var(--color-text-warning)}
+.metric .val.ok{color:var(--color-text-success)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:1.5rem}
+th{font-weight:500;font-size:12px;color:var(--color-text-secondary);text-align:left;padding:6px 8px;border-bottom:0.5px solid var(--color-border-tertiary)}
+td{padding:7px 8px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary)}
+tr:last-child td{border-bottom:none}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500}
+.b-red{background:var(--color-background-danger);color:var(--color-text-danger)}
+.b-warn{background:var(--color-background-warning);color:var(--color-text-warning)}
+.b-ok{background:var(--color-background-success);color:var(--color-text-success)}
+.b-info{background:var(--color-background-info);color:var(--color-text-info)}
+.b-gray{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1rem}
+.card.featured{border:2px solid var(--color-border-info)}
+.scen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:1.5rem}
+.scen-tag{font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:.5rem}
+.row-pay{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.row-pay:last-child{border-bottom:none}
+.row-pay .name{color:var(--color-text-secondary)}
+.row-pay .amount{font-weight:500;color:var(--color-text-primary)}
+.alert{background:var(--color-background-danger);border-left:3px solid var(--color-border-danger);border-radius:var(--border-radius-md);padding:.75rem 1rem;margin-bottom:.75rem;font-size:13px;color:var(--color-text-danger)}
+.info-box{background:var(--color-background-info);border-left:3px solid var(--color-border-info);border-radius:var(--border-radius-md);padding:.75rem 1rem;margin-bottom:.75rem;font-size:13px;color:var(--color-text-info)}
+.section{margin-bottom:2rem}
+.prog-bar{background:var(--color-background-secondary);border-radius:20px;height:8px;margin-top:4px;overflow:hidden}
+.prog-fill{height:100%;border-radius:20px}
+.order-list{list-style:none;counter-reset:order}
+.order-list li{counter-increment:order;display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:13px}
+.order-list li:last-child{border-bottom:none}
+.order-list li::before{content:counter(order);min-width:22px;height:22px;border-radius:50%;background:var(--color-background-info);color:var(--color-text-info);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.tabs{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap}
+.tab-btn{padding:6px 14px;font-size:13px;border:0.5px solid var(--color-border-secondary);border-radius:20px;background:transparent;color:var(--color-text-secondary);cursor:pointer}
+.tab-btn.active{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+.scen-panel{display:none}
+.scen-panel.active{display:block}
+</style>
+
+<div class="wrap">
+<h2 style="margin-bottom:.25rem">Análisis financiero — Deudas personales</h2>
+<p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:1.5rem">Presupuesto disponible: <strong>$1.800.000 COP</strong> · Deudas activas: 10</p>
+
+<div class="section">
+<div class="metric-grid">
+  <div class="metric"><div class="label">Total adeudado</div><div class="val danger">$11.499.400</div></div>
+  <div class="metric"><div class="label">Cuotas mínimas totales</div><div class="val warn">$2.941.039</div></div>
+  <div class="metric"><div class="label">Presupuesto</div><div class="val">$1.800.000</div></div>
+  <div class="metric"><div class="label">Déficit vs cuotas mínimas</div><div class="val danger">$1.141.039</div></div>
+</div>
+
+<div class="alert">
+  <strong>⚠ Déficit crítico:</strong> Tus cuotas mínimas totales ($2.941.039) superan tu presupuesto disponible ($1.800.000) en $1.141.039. No es posible pagar todas las cuotas este mes. El plan debe priorizar.
+</div>
+</div>
+
+<div class="section">
+<h2>1 · Inventario de deudas</h2>
+<table>
+<thead>
+<tr>
+  <th>Deuda</th><th>Fecha cobro</th><th>Saldo actual</th><th>Cuota</th><th>Pagado mayo</th><th>Prioridad</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Sistecredito casco</td><td>Día 23</td><td>$54.750</td><td>$60.410</td><td>$60.410</td><td><span class="badge b-warn">Alta</span></td></tr>
+<tr><td>Agaval zapatos</td><td>Día 24</td><td>$367.800</td><td>$103.200</td><td>$90.800</td><td><span class="badge b-warn">Alta</span></td></tr>
+<tr><td>Credisomos</td><td>Día 31</td><td>$1.940.000</td><td>$136.000</td><td>—</td><td><span class="badge b-info">Media</span></td></tr>
+<tr><td>Banco de Bogotá</td><td>Día 15</td><td>$3.247.634</td><td>$150.000</td><td>$277.500</td><td><span class="badge b-red">Muy alta</span></td></tr>
+<tr><td>Crediantioquia</td><td>Día 16</td><td>$1.381.050</td><td>$172.429</td><td>$170.813</td><td><span class="badge b-red">Muy alta</span></td></tr>
+<tr><td>Papá</td><td>Sin fecha</td><td>$400.000</td><td>$400.000</td><td>—</td><td><span class="badge b-gray">Baja</span></td></tr>
+<tr><td>Monet</td><td>Día 13</td><td>$410.000</td><td>$410.000</td><td>—</td><td><span class="badge b-red">Muy alta</span></td></tr>
+<tr><td>Solventa</td><td>Día 12</td><td>$594.000</td><td>$594.000</td><td>—</td><td><span class="badge b-red">Muy alta</span></td></tr>
+<tr><td>Dr Peso</td><td>Día 21</td><td>$890.000</td><td>$890.000</td><td>—</td><td><span class="badge b-warn">Alta</span></td></tr>
+<tr><td>Tarjeta de crédito</td><td>Sin fecha</td><td>$1.674.000</td><td>$26.000*</td><td>—</td><td><span class="badge b-warn">Alta</span></td></tr>
+</tbody>
+</table>
+<p style="font-size:12px;color:var(--color-text-secondary)">* La cuota de $26.000 parece ser el pago mínimo de tarjeta de crédito — ver riesgo financiero al final.</p>
+</div>
+
+<div class="section">
+<h2>2 · Criterios de prioridad</h2>
+
+<div class="card">
+<h3 style="margin-bottom:.5rem">Vencimientos más próximos este mes (días)</h3>
+<div class="row-pay"><span class="name">Solventa</span><span class="amount">Día 12</span></div>
+<div class="row-pay"><span class="name">Monet</span><span class="amount">Día 13</span></div>
+<div class="row-pay"><span class="name">Banco de Bogotá</span><span class="amount">Día 15</span></div>
+<div class="row-pay"><span class="name">Crediantioquia</span><span class="amount">Día 16</span></div>
+<div class="row-pay"><span class="name">Dr Peso</span><span class="amount">Día 21</span></div>
+<div class="row-pay"><span class="name">Sistecredito</span><span class="amount">Día 23</span></div>
+<div class="row-pay"><span class="name">Agaval</span><span class="amount">Día 24</span></div>
+<div class="row-pay"><span class="name">Credisomos</span><span class="amount">Día 31</span></div>
+</div>
+
+<div class="info-box">
+  <strong>Deudas que equivalen al 100% de su saldo en cuota:</strong> Monet ($410K), Solventa ($594K), Dr Peso ($890K) y Papá ($400K) tienen cuotas iguales a su saldo — es decir, son deudas que se liquidan con un solo pago. Esto las hace candidatas para la estrategia de bola de nieve (liberación de flujo de caja).
+</div>
+</div>
+
+<div class="section">
+<h2>3 · Escenarios de pago — selecciona uno</h2>
+<div class="tabs">
+  <button class="tab-btn active" onclick="showScen('conservador')">Conservador</button>
+  <button class="tab-btn" onclick="showScen('intereses')">Ahorro de intereses</button>
+  <button class="tab-btn" onclick="showScen('flujo')">Liberación de flujo ★</button>
+</div>
+
+<div id="scen-conservador" class="scen-panel active">
+<div class="card">
+<span class="scen-tag b-info">Escenario conservador — mantener todo al día</span>
+<p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem">Se pagan las cuotas mínimas de todas las deudas con fecha próxima. <strong>No es viable:</strong> las cuotas suman $1.925.039, que supera el presupuesto de $1.800.000.</p>
+<div class="row-pay"><span class="name">Banco de Bogotá (día 15)</span><span class="amount">$150.000</span></div>
+<div class="row-pay"><span class="name">Crediantioquia (día 16)</span><span class="amount">$172.429</span></div>
+<div class="row-pay"><span class="name">Solventa (día 12)</span><span class="amount">$594.000</span></div>
+<div class="row-pay"><span class="name">Monet (día 13)</span><span class="amount">$410.000</span></div>
+<div class="row-pay"><span class="name">Dr Peso (día 21)</span><span class="amount">$248.571 ← reducido</span></div>
+<div class="row-pay"><span class="name">Sistecredito (día 23)</span><span class="amount">$60.410</span></div>
+<div class="row-pay"><span class="name">Agaval (día 24)</span><span class="amount">$103.200</span></div>
+<div class="row-pay" style="margin-top:8px;border-top:1px solid var(--color-border-secondary)"><span class="name" style="font-weight:500">Total usado</span><span class="amount" style="color:var(--color-text-danger)">$1.738.610</span></div>
+<div class="row-pay"><span class="name">Remanente</span><span class="amount">$61.390</span></div>
+<div class="row-pay"><span class="name">Sin pagar este mes</span><span class="amount">Credisomos · Papá · TC · Dr Peso (parcial)</span></div>
+<p style="font-size:12px;color:var(--color-text-secondary);margin-top:.75rem">⚠ Dr Peso queda parcialmente pagado. Credisomos, Papá y TC se aplazarían.</p>
+</div>
+</div>
+
+<div id="scen-intereses" class="scen-panel">
+<div class="card">
+<span class="scen-tag b-warn">Escenario ahorro de intereses</span>
+<p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem">Sin tasas explícitas, se asume que las entidades financieras formales (Banco de Bogotá, Crediantioquia) tienen tasas reguladas más altas en mora. Credisomos y la Tarjeta de crédito también pueden generar intereses elevados. Se prioriza reducir saldo en las deudas de mayor capital.</p>
+<div class="row-pay"><span class="name">Banco de Bogotá (día 15)</span><span class="amount">$600.000 (abono extra)</span></div>
+<div class="row-pay"><span class="name">Crediantioquia (día 16)</span><span class="amount">$400.000 (abono extra)</span></div>
+<div class="row-pay"><span class="name">Solventa (día 12)</span><span class="amount">$594.000 (liquida)</span></div>
+<div class="row-pay"><span class="name">Sistecredito (día 23)</span><span class="amount">$54.750 (liquida)</span></div>
+<div class="row-pay"><span class="name">Agaval (día 24)</span><span class="amount">$103.200</span></div>
+<div class="row-pay" style="margin-top:8px;border-top:1px solid var(--color-border-secondary)"><span class="name" style="font-weight:500">Total usado</span><span class="amount" style="color:var(--color-text-danger)">$1.751.950</span></div>
+<div class="row-pay"><span class="name">Remanente</span><span class="amount">$48.050</span></div>
+<div class="row-pay"><span class="name">Sin pagar</span><span class="amount">Monet · Dr Peso · Credisomos · Papá · TC</span></div>
+<p style="font-size:12px;color:var(--color-text-secondary);margin-top:.75rem">⚠ Deja a Monet y Dr Peso sin pagar — riesgo de mora en créditos gota a gota que suelen cobrar intereses de mora muy agresivos.</p>
+</div>
+</div>
+
+<div id="scen-flujo" class="scen-panel">
+<div class="card featured">
+<span class="scen-tag b-ok">★ Escenario recomendado — liberación de flujo de caja</span>
+<p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem">Se liquidan completamente las deudas más pequeñas que tienen cuota = saldo (eliminan una cuota mensual de raíz), y se pagan las institucionales con fecha próxima. Estrategia "bola de nieve" ajustada a vencimientos.</p>
+<div class="row-pay"><span class="name">1. Solventa (día 12 — liquida)</span><span class="amount">$594.000</span></div>
+<div class="row-pay"><span class="name">2. Monet (día 13 — liquida)</span><span class="amount">$410.000</span></div>
+<div class="row-pay"><span class="name">3. Banco de Bogotá (día 15)</span><span class="amount">$150.000</span></div>
+<div class="row-pay"><span class="name">4. Crediantioquia (día 16)</span><span class="amount">$172.429</span></div>
+<div class="row-pay"><span class="name">5. Sistecredito (día 23 — liquida)</span><span class="amount">$54.750</span></div>
+<div class="row-pay"><span class="name">6. Agaval (día 24)</span><span class="amount">$103.200</span></div>
+<div class="row-pay"><span class="name">7. Tarjeta de crédito (mínimo)</span><span class="amount">$26.000</span></div>
+<div class="row-pay"><span class="name">8. Credisomos (abono parcial)</span><span class="amount">$136.000</span></div>
+<div class="row-pay" style="margin-top:8px;border-top:1px solid var(--color-border-secondary)"><span class="name" style="font-weight:500;color:var(--color-text-success)">Total usado</span><span class="amount" style="color:var(--color-text-success)">$1.646.379</span></div>
+<div class="row-pay"><span class="name">Remanente disponible</span><span class="amount" style="color:var(--color-text-success)">$153.621</span></div>
+<div class="row-pay"><span class="name">Sin pagar este mes</span><span class="amount">Dr Peso · Papá</span></div>
+<p style="font-size:12px;color:var(--color-text-secondary);margin-top:.75rem">El remanente de $153.621 se puede destinar a un abono parcial a Dr Peso o guardarlo como colchón para la quincena.</p>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h2>4 · Resultado del escenario recomendado</h2>
+<table>
+<thead>
+<tr><th>Deuda</th><th>Saldo antes</th><th>Pago junio</th><th>Saldo después</th><th>Estado</th></tr>
+</thead>
+<tbody>
+<tr><td>Solventa</td><td>$594.000</td><td>$594.000</td><td>$0</td><td><span class="badge b-ok">Liquidada ✓</span></td></tr>
+<tr><td>Monet</td><td>$410.000</td><td>$410.000</td><td>$0</td><td><span class="badge b-ok">Liquidada ✓</span></td></tr>
+<tr><td>Sistecredito</td><td>$54.750</td><td>$54.750</td><td>$0</td><td><span class="badge b-ok">Liquidada ✓</span></td></tr>
+<tr><td>Banco de Bogotá</td><td>$3.247.634</td><td>$150.000</td><td>~$3.097.634</td><td><span class="badge b-info">Al día</span></td></tr>
+<tr><td>Crediantioquia</td><td>$1.381.050</td><td>$172.429</td><td>~$1.208.621</td><td><span class="badge b-info">Al día</span></td></tr>
+<tr><td>Agaval</td><td>$367.800</td><td>$103.200</td><td>~$264.600</td><td><span class="badge b-info">Al día</span></td></tr>
+<tr><td>Credisomos</td><td>$1.940.000</td><td>$136.000</td><td>$1.804.000</td><td><span class="badge b-warn">Parcial</span></td></tr>
+<tr><td>Tarjeta crédito</td><td>$1.674.000</td><td>$26.000</td><td>~$1.648.000</td><td><span class="badge b-warn">Mínimo</span></td></tr>
+<tr><td>Dr Peso</td><td>$890.000</td><td>$0</td><td>$890.000</td><td><span class="badge b-red">Sin pagar</span></td></tr>
+<tr><td>Papá</td><td>$400.000</td><td>$0</td><td>$400.000</td><td><span class="badge b-gray">Diferido</span></td></tr>
+</tbody>
+</table>
+
+<div class="metric-grid">
+  <div class="metric"><div class="label">Saldo total antes</div><div class="val danger">$11.499.400</div></div>
+  <div class="metric"><div class="label">Total pagado</div><div class="val ok">$1.646.379</div></div>
+  <div class="metric"><div class="label">Saldo total después</div><div class="val warn">$9.312.255*</div></div>
+  <div class="metric"><div class="label">Deudas liquidadas</div><div class="val ok">3 de 10</div></div>
+</div>
+<p style="font-size:12px;color:var(--color-text-secondary)">* Saldo estimado aproximado; los saldos reales dependen de los intereses que genere cada entidad entre ahora y la fecha de pago.</p>
+</div>
+
+<div class="section">
+<h2>5 · Orden exacto de pagos</h2>
+<ul class="order-list">
+  <li><div><strong>Solventa</strong> — $594.000 — Día 12. Vence primero. Se liquida completamente, elimina una deuda del 100% en cuota.</div></li>
+  <li><div><strong>Monet</strong> — $410.000 — Día 13. Segundo vencimiento. También se liquida completa.</div></li>
+  <li><div><strong>Banco de Bogotá</strong> — $150.000 — Día 15. Entidad bancaria formal, mora afecta historial crediticio.</div></li>
+  <li><div><strong>Crediantioquia</strong> — $172.429 — Día 16. Cuota institucional — prioridad por reporte a centrales.</div></li>
+  <li><div><strong>Sistecredito</strong> — $54.750 — Día 23. Saldo residual mínimo; se liquida.</div></li>
+  <li><div><strong>Agaval</strong> — $103.200 — Día 24. Cuota regular; cabe en el presupuesto.</div></li>
+  <li><div><strong>Tarjeta de crédito</strong> — $26.000 — Pago mínimo para evitar intereses por mora.</div></li>
+  <li><div><strong>Credisomos</strong> — $136.000 — Cuota regular; día 31 es el último vencimiento del mes.</div></li>
+  <li><div><strong>Dr Peso / Papá</strong> — Diferir a julio con los $153.621 de remanente como base.</div></li>
+</ul>
+</div>
+
+<div class="section">
+<h2>6 · Riesgos financieros detectados</h2>
+<div class="alert"><strong>Riesgo 1 — Déficit estructural:</strong> Tus obligaciones mensuales ($2.941.039) superan ampliamente tu presupuesto de pago ($1.800.000). Cada mes acumulas mora potencial. Esto no es sostenible sin una fuente adicional de ingreso o una renegociación urgente de al menos 2–3 deudas.</div>
+<div class="alert"><strong>Riesgo 2 — Tarjeta de crédito pagando solo el mínimo:</strong> Con $26.000 de cuota sobre $1.674.000 de saldo, la deuda crecerá mes a mes por los intereses (tarjetas en Colombia cargan tasas entre 24% y 33% EA). En 12 meses pagando solo el mínimo, el saldo puede aumentar, no disminuir. Es urgente hacer abonos a capital.</div>
+<div class="alert"><strong>Riesgo 3 — Dr Peso sin pagar:</strong> Créditos de tipo gota a gota o fintech informal suelen cobrar intereses de mora diarios. Dejar $890.000 sin pagar este mes puede generar cargos significativos. Si tienes el remanente de $153.621, destínalo aquí primero.</div>
+<div class="alert"><strong>Riesgo 4 — Concentración de deuda en Banco de Bogotá:</strong> $3.247.634 pagando solo $150.000/mes implica más de 21 cuotas sin contar intereses. Verifica si hay posibilidad de refinanciación o libre inversión a menor tasa.</div>
+<div class="info-box"><strong>Dato positivo:</strong> Eliminar Solventa + Monet + Sistecredito este mes libera $1.068.410 en cuotas mensuales acumuladas para julio. Ese dinero puede redirigirse para ponerte al día con Dr Peso y hacer abonos a capital en la tarjeta.</div>
+</div>
+
+<div class="section">
+<h2>7 · Proyección próximos 3 meses</h2>
+<div class="card">
+<p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:1rem">Si en julio aplicas los $153.621 de remanente más las 3 cuotas liberadas ($1.004.410 teórico) a Dr Peso ($890.000), lo liquidarías completamente. Para agosto habrías eliminado 4 deudas en 2 meses.</p>
+<div class="row-pay"><span class="name">Junio — deudas liquidadas</span><span class="amount" style="color:var(--color-text-success)">Solventa · Monet · Sistecredito (3)</span></div>
+<div class="row-pay"><span class="name">Julio — objetivo</span><span class="amount" style="color:var(--color-text-success)">Dr Peso (4ª deuda liquidada)</span></div>
+<div class="row-pay"><span class="name">Agosto — objetivo</span><span class="amount" style="color:var(--color-text-info)">Liquidar Agaval + abono fuerte a TC</span></div>
+<div class="row-pay"><span class="name">Cuotas mensuales restantes en agosto</span><span class="amount">~$484.429 (BdB + Crediant + Credisomos + TC)</span></div>
+</div>
+</div>
+
+</div>
+
+<script>
+function showScen(id){
+  document.querySelectorAll('.scen-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('scen-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
